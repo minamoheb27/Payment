@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Plan Quote</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quote">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy sales quote — a property developer's payment-plan card
+   IDEA: the printed quotation slip a sales agent hands a buyer across the desk
+   PICTURE: the live "per payment" figure, large, on a navy slip that updates as you choose
+   COLOUR and TYPE: navy #1f3a5f field, white paper, green #1f8a5b for the installment; Outfit + Inter
+   LAYOUT: one phone column — inputs, navy result slip, key facts grid, schedule list; two columns above 820px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f9,#0c1420);--paper:light-dark(#ffffff,#131e2d);--ink:light-dark(#14233a,#e8eef6);
+--mute:light-dark(#5d6b7e,#9aa8ba);--line:light-dark(#e2e7ee,#243247);--navy:#1f3a5f;--navy2:light-dark(#2b4c78,#2f5482);
+--green:light-dark(#1f8a5b,#4cc38a);--greenbg:light-dark(#e7f5ee,#123326);--chip:light-dark(#eef2f7,#1b2a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.k b{font-family:Outfit,Inter,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.05;margin:0;font-weight:700}
+.today{color:var(--mute);font-size:14px}
+.grid{display:grid;gap:16px}
+@media(min-width:820px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.right{grid-row:span 2}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}label.f:first-child{margin-top:0}
+.price{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:0 12px}
+.price:focus-within{border-color:var(--navy2);box-shadow:0 0 0 3px light-dark(#d6e2f2,#22395a)}
+.price span{color:var(--mute);font-size:14px}
+.price input{flex:1;border:0;background:none;color:var(--ink);font:600 20px Outfit,Inter,sans-serif;padding:12px 8px;outline:none;width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:48px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 4px;line-height:1.15}
+.seg button small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:2px}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg button[aria-pressed=true] small{color:#c9d7ea}
+.seg button:focus-visible,select:focus-visible,.copy:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:500 16px Inter,sans-serif;padding:0 12px}
+.dp{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--chip);font-size:14px}
+.dp b{font-weight:600}
+.slip{background:var(--navy);color:#fff;border-radius:18px;padding:20px 18px;position:relative;overflow:hidden}
+.slip:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#ffffff18,transparent 70%)}
+.slip .lbl{font-size:14px;color:#c9d7ea}
+.big{font-size:clamp(40px,12vw,58px);font-weight:700;line-height:1;margin:6px 0 4px;letter-spacing:-.5px;transition:opacity .2s}
+.big small{font-size:.4em;font-weight:500;color:#c9d7ea;margin-left:6px}
+.slip .sub{font-size:15px;color:#e3ebf6}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.k{background:#ffffff14;border-radius:12px;padding:10px 12px}
+.k span{display:block;font-size:12.5px;color:#c9d7ea}
+.k b{font-size:18px;font-weight:600;white-space:nowrap}
+h2{font-size:20px;margin:0 0 4px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.n{width:36px;height:36px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:600;font-size:14px}
+.d{font-weight:500}.d small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.a{font:600 17px Outfit,Inter,sans-serif;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+li.dpr{background:light-dark(#eef3fa,#17263a);border-radius:12px;border:0}
+li.dpr .n{background:var(--navy);color:#fff;font-size:12px}
+li.fin{background:var(--greenbg);border-radius:12px;border:0}
+li.fin .n{background:var(--green);color:#fff}li.fin .a{color:var(--green)}
+.total{display:flex;justify-content:space-between;padding:12px 4px 0;margin-top:6px;border-top:2px solid var(--navy2);font:600 17px Outfit,Inter,sans-serif}
+.copy{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--navy2);background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.pdf{background:var(--navy);border-color:var(--navy);color:#fff}
+.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#1fa855;border-color:#1fa855;color:#fff}
+.a4{position:fixed;inset:0;z-index:9;background:#0b1320f2;overflow:auto;padding:12px}
+.a4[hidden]{display:none}
+.a4bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:14px;margin-bottom:10px}
+.a4bar button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#fff;color:#1f3a5f;font:600 15px Inter,sans-serif}
+.a4 img{display:block;width:100%;max-width:820px;margin:0 auto;border-radius:6px;box-shadow:0 10px 40px #0008}
+.warn{background:#fff4d6;color:#5a4300;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.big{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Payment Plan Quote</h1><span class="today" id="today"></span></header>
+<div class="grid">
+  <section class="card" aria-label="Quote details">
+    <label class="f" for="price">Unit price</label>
+    <div class="price"><input id="price" inputmode="numeric" autocomplete="off" value="1,000,000"><span>EGP</span></div>
+    <label class="f">Payment plan</label>
+    <div class="seg" id="plan"></div>
+    <label class="f">Payment frequency</label>
+    <div class="seg" id="freq"></div>
+    <label class="f" for="start">Installments start</label>
+    <select id="start"></select>
+    <div class="dp"><span>Down payment date</span><b id="dpdate"></b></div>
+  </section>
+
+  <section class="right">
+    <div class="slip" aria-live="polite">
+      <div class="lbl" id="perlbl">Quarterly installment</div>
+      <div class="big" id="per">0</div>
+      <div class="sub" id="persub"></div>
+      <div class="facts">
+        <div class="k"><span>Down payment</span><b id="fdp"></b></div>
+        <div class="k"><span>Total price</span><b id="ftot"></b></div>
+        <div class="k"><span>First installment</span><b id="ffirst"></b></div>
+        <div class="k"><span>Last installment</span><b id="flast"></b></div>
+        <div class="k"><span>Final payment</span><b id="ffin"></b></div>
+        <div class="k"><span>Duration</span><b id="fdur"></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Payment schedule</h2>
+    <p class="meta" id="smeta"></p>
+    <ul class="list" id="list"></ul>
+    <div class="total"><span>Total</span><span id="stot"></span></div>
+    <button class="copy pdf" id="pdf" type="button" hidden>Download / share PDF</button>
+    <a class="copy wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send summary on WhatsApp</a>
+    <button class="copy" id="copy" type="button">Copy schedule</button>
+    <p class="note">Installments are rounded to the nearest 100; the final payment absorbs the difference so the total equals the unit price.</p>
+  </section>
+</div>
+</div>
+<div id="a4" class="a4" hidden>
+  <div class="a4bar"><span>Press and hold the page to save or share it</span><button type="button" id="a4x">Close</button></div>
+  <img id="a4img" alt="A4 payment plan quote">
+</div>
+<script>
+{
+const PLANS=[
+ {id:'East',pct:.05,years:'8.5 years',n:{Q:33,S:17,A:8}},
+ {id:'West',pct:.20,years:'8.5 years',n:{Q:33,S:17,A:8}},
+ {id:'Off Plan',pct:.05,years:'10.5 years',n:{Q:41,S:21,A:10}}];
+const FREQ=[{id:'Q',name:'Quarterly',iv:3,off:3},{id:'S',name:'Semi-annual',iv:6,off:3},{id:'A',name:'Annual',iv:12,off:6}];
+const $=id=>document.getElementById(id);
+let st={plan:'East',freq:'Q',start:0,price:1000000};
+try{Object.assign(st,JSON.parse(localStorage.getItem('ppq')||'{}'))}catch(e){}
+const fmt=v=>Math.round(v).toLocaleString('en-US');
+const fd=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const edate=(d,m)=>{const y=d.getFullYear(),mo=d.getMonth()+m,last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(d.getDate(),last))};
+const r100=x=>Math.round(x/100)*100;
+
+$('plan').innerHTML=PLANS.map(p=>`<button type="button" data-v="${p.id}">${p.id}<small>${p.pct*100}% · ${p.years}</small></button>`).join('');
+$('freq').innerHTML=FREQ.map(f=>`<button type="button" data-v="${f.id}">${f.name}</button>`).join('');
+$('start').innerHTML=[0,1,2,3,4,5].map(i=>`<option value="${i}">${i?`Today + ${i} day${i>1?'s':''}`:'Today'}</option>`).join('');
+$('price').value=fmt(st.price);$('start').value=st.start;
+
+let lines=[],Q=null;
+function calc(){
+  const p=PLANS.find(x=>x.id===st.plan)||PLANS[0],f=FREQ.find(x=>x.id===st.freq)||FREQ[0];
+  const price=st.price||0,n=p.n[f.id],dp=Math.round(price*p.pct),inst=r100((price-dp)/n),fin=price-dp-inst*(n-1);
+  const t=today(),anchor=addDays(t,st.start),due=k=>edate(anchor,f.off+(k-1)*f.iv);
+  for(const b of document.querySelectorAll('#plan button'))b.setAttribute('aria-pressed',b.dataset.v===p.id);
+  for(const b of document.querySelectorAll('#freq button'))b.setAttribute('aria-pressed',b.dataset.v===f.id);
+  $('today').textContent=fd(t);$('dpdate').textContent=fd(t);
+  $('perlbl').textContent=f.name+' installment';
+  $('per').innerHTML=fmt(inst)+'<small>EGP</small>';
+  $('persub').textContent=`${n} payments, every ${f.iv} months · ${p.id} plan`;
+  $('fdp').textContent=fmt(dp);$('ftot').textContent=fmt(dp+inst*(n-1)+fin);
+  $('ffirst').textContent=fd(due(1));$('flast').textContent=fd(due(n));
+  $('ffin').textContent=fmt(fin);$('fdur').textContent=p.years;
+  $('smeta').textContent=`${p.id} · ${p.pct*100}% down · ${n} ${f.name.toLowerCase()} payments · first ${f.off} months after ${st.start?`today + ${st.start} day${st.start>1?'s':''}`:'today'}`;
+  const rows=[`<li class="dpr"><span class="n">DP</span><span class="d">${fd(t)}<small>Down payment</small></span><span class="a">${fmt(dp)}</span></li>`];
+  lines=[`Payment Plan Quote — ${p.id} (${p.pct*100}% / ${p.years}), ${f.name}`,`Unit price: ${fmt(price)} EGP`,`Down payment ${fd(t)}: ${fmt(dp)}`];
+  for(let k=1;k<=n;k++){const last=k===n,amt=last?fin:inst;
+    rows.push(`<li class="${last?'fin':''}"><span class="n">${k}</span><span class="d">${fd(due(k))}<small>${last?'Final installment':f.name+' installment'}</small></span><span class="a">${fmt(amt)}</span></li>`);
+    lines.push(`${k}. ${fd(due(k))}: ${fmt(amt)}${last?' (final)':''}`)}
+  lines.push(`Total: ${fmt(price)} EGP`);
+  Q={p,f,price,n,dp,inst,fin,t,due,start:st.start};
+  const wa=[`*Payment Plan Quote*`,`Plan: ${p.id} (${p.pct*100}% down / ${p.years})`,`Unit price: ${fmt(price)} EGP`,
+    `Down payment (${fd(t)}): ${fmt(dp)} EGP`,`${n} ${f.name.toLowerCase()} installments of ${fmt(inst)} EGP`,
+    `First: ${fd(due(1))} · Last: ${fd(due(n))} (final ${fmt(fin)})`,`Total: ${fmt(price)} EGP`].join('\n');
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(wa);
+  $('list').innerHTML=rows.join('');$('stot').textContent=fmt(price)+' EGP';
+  try{localStorage.setItem('ppq',JSON.stringify(st))}catch(e){}
+}
+$('plan').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.plan=b.dataset.v;calc()}});
+$('freq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.freq=b.dataset.v;calc()}});
+$('start').addEventListener('change',e=>{st.start=+e.target.value;calc()});
+$('price').addEventListener('input',e=>{const raw=e.target.value.replace(/[^\d]/g,'');st.price=+raw||0;e.target.value=raw?fmt(st.price):'';calc()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lines.join('\n'));$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy not available here'}setTimeout(()=>$('copy').textContent='Copy schedule',1800)});
+calc();
+
+function buildPdf(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),q=Q;
+  const NAVY=[31,58,95],PALE=[232,240,251],GREEN=[230,245,234],GRAY=[110,110,110],INK=[40,40,40],LINE=[215,220,228];
+  const W=210,M=14,cw=W-2*M;
+  const c=(t,x0,x1,y,size,bold,col)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...col);doc.text(String(t),(x0+x1)/2,y,{align:'center'})};
+  const plan=`${q.p.id} - ${q.p.pct*100}% / ${q.p.years}`;
+  doc.setFillColor(...NAVY);doc.rect(M,10,cw,16,'F');c('UNIT PAYMENT PLAN QUOTE',M,W-M,20.5,17,true,[255,255,255]);
+  doc.setFillColor(...PALE);doc.rect(M,26,cw,8,'F');
+  c(`Down payment: ${fd(q.t)}   |   ${q.f.name} payments   |   ${plan}`,M,W-M,31.2,8.5,false,GRAY);
+  let y=43;
+  const startTxt=q.start?`Today + ${q.start} day${q.start>1?'s':''}`:'Today';
+  [['Unit Price',fmt(q.price)+' EGP'],['Down Payment Date',fd(q.t)],['Payment Plan',plan],['Payment Frequency',q.f.name],['Installments Start',startTxt]].forEach(([k,v])=>{
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...INK);doc.text(k,M,y);
+    doc.setFont('helvetica','normal');doc.text(v,M+48,y);y+=6});
+  y+=3;const bw=cw/3,bh=21;
+  const kp=[['DOWN PAYMENT',fmt(q.dp),`${q.p.pct*100}% of unit price`],[q.f.name.toUpperCase()+' INSTALLMENT',fmt(q.inst),`every ${q.f.iv} months`],['NO. OF INSTALLMENTS',q.n,`${q.f.name.toLowerCase()} payments`],
+    ['FIRST INSTALLMENT',fd(q.due(1)),`${q.f.off} months after start`],['LAST INSTALLMENT',fd(q.due(q.n)),`Final amount: ${fmt(q.fin)}`],['TOTAL PRICE',fmt(q.price),'down payment + installments']];
+  kp.forEach(([a,b,s],i)=>{const x=M+(i%3)*bw,yy=y+Math.floor(i/3)*bh;
+    doc.setFillColor(...(i===1?GREEN:PALE));doc.rect(x,yy,bw,bh,'F');doc.setDrawColor(255,255,255);doc.setLineWidth(.8);doc.rect(x,yy,bw,bh);
+    c(a,x,x+bw,yy+5.5,7,true,GRAY);c(b,x,x+bw,yy+13,14,true,NAVY);c(s,x,x+bw,yy+18,7,false,GRAY)});
+  y+=2*bh+9;
+  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...NAVY);doc.text('PAYMENT SCHEDULE',M,y);y+=4;
+  const rows=[['DP',fd(q.t),'Down payment',fmt(q.dp),'dp']];
+  for(let k=1;k<=q.n;k++){const l=k===q.n;rows.push([k,fd(q.due(k)),l?'Final':q.f.name,fmt(l?q.fin:q.inst),l?'fin':''])}
+  const half=Math.ceil(rows.length/2),gap=4,tw=(cw-gap)/2,cols=[.13,.32,.27,.28],rh=Math.min(6.2,(285-y-14)/(half+1));
+  [rows.slice(0,half),rows.slice(half)].forEach((part,ci)=>{
+    const x0=M+ci*(tw+gap);let yy=y,xs=[x0];cols.forEach(w=>xs.push(xs[xs.length-1]+w*tw));
+    doc.setFillColor(243,243,243);doc.rect(x0,yy,tw,rh,'F');
+    ['#','Due Date','Payment','Amount'].forEach((h,j)=>c(h,xs[j],xs[j+1],yy+rh*.68,8,true,INK));yy+=rh;
+    part.forEach(r=>{if(r[4]==='dp'){doc.setFillColor(...PALE);doc.rect(x0,yy,tw,rh,'F')}if(r[4]==='fin'){doc.setFillColor(...GREEN);doc.rect(x0,yy,tw,rh,'F')}
+      for(let j=0;j<4;j++)c(r[j],xs[j],xs[j+1],yy+rh*.68,8,j===3||!!r[4],j===3?NAVY:INK);
+      doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(x0,yy+rh,x0+tw,yy+rh);yy+=rh});
+    doc.setDrawColor(...LINE);doc.rect(x0,y,tw,(part.length+1)*rh)});
+  const ty=y+(half+1)*rh+7;doc.setDrawColor(...NAVY);doc.setLineWidth(.6);doc.line(M,ty-4.5,W-M,ty-4.5);
+  doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...NAVY);doc.text('Total',M,ty);doc.text(fmt(q.price)+' EGP',W-M,ty,{align:'right'});
+  return doc.output('blob');
+}
+function drawA4(){
+  const q=Q,S=2,W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const NAVY='#1f3a5f',PALE='#e8f0fb',GREEN='#e6f5ea',GRAY='#6e6e6e',INK='#282828',LINE='#d7dce4';
+  const F=(sz,b)=>`${b?'700':'400'} ${sz}px Inter, Arial, sans-serif`;
+  const c=(t,x0,x1,y,sz,b,col)=>{g.font=F(sz,b);g.fillStyle=col;g.textAlign='center';g.fillText(String(t),(x0+x1)/2,y)};
+  const M=80,cw=W-2*M,plan=`${q.p.id} – ${q.p.pct*100}% / ${q.p.years}`;
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle=NAVY;g.fillRect(M,60,cw,94);c('UNIT PAYMENT PLAN QUOTE',M,W-M,122,40,true,'#fff');
+  g.fillStyle=PALE;g.fillRect(M,154,cw,46);c(`Down payment: ${fd(q.t)}   •   ${q.f.name} payments   •   ${plan}`,M,W-M,184,19,false,GRAY);
+  let y=250;const startTxt=q.start?`Today + ${q.start} day${q.start>1?'s':''}`:'Today';
+  [['Unit Price',fmt(q.price)+' EGP'],['Down Payment Date',fd(q.t)],['Payment Plan',plan],['Payment Frequency',q.f.name],['Installments Start',startTxt]].forEach(([k,v])=>{
+    g.textAlign='left';g.fillStyle=INK;g.font=F(22,true);g.fillText(k,M,y);g.font=F(22,false);g.fillText(v,M+290,y);y+=36});
+  y+=14;const bw=cw/3,bh=124;
+  const kp=[['DOWN PAYMENT',fmt(q.dp),`${q.p.pct*100}% of unit price`],[q.f.name.toUpperCase()+' INSTALLMENT',fmt(q.inst),`every ${q.f.iv} months`],['NO. OF INSTALLMENTS',q.n,`${q.f.name.toLowerCase()} payments`],
+    ['FIRST INSTALLMENT',fd(q.due(1)),`${q.f.off} months after start`],['LAST INSTALLMENT',fd(q.due(q.n)),`Final amount: ${fmt(q.fin)}`],['TOTAL PRICE',fmt(q.price),'down payment + installments']];
+  kp.forEach(([a,b,s],i)=>{const x=M+(i%3)*bw,yy=y+Math.floor(i/3)*bh;g.fillStyle=i===1?GREEN:PALE;g.fillRect(x+2,yy+2,bw-4,bh-4);
+    c(a,x,x+bw,yy+34,16,true,GRAY);c(b,x,x+bw,yy+80,34,true,NAVY);c(s,x,x+bw,yy+108,16,false,GRAY)});
+  y+=2*bh+50;g.textAlign='left';g.fillStyle=NAVY;g.font=F(26,true);g.fillText('PAYMENT SCHEDULE',M,y);y+=20;
+  const rows=[['DP',fd(q.t),'Down payment',fmt(q.dp),'dp']];
+  for(let k=1;k<=q.n;k++){const l=k===q.n;rows.push([k,fd(q.due(k)),l?'Final':q.f.name,fmt(l?q.fin:q.inst),l?'fin':''])}
+  const half=Math.ceil(rows.length/2),gap=24,tw=(cw-gap)/2,cols=[.13,.32,.27,.28],rh=Math.min(38,(H-y-110)/(half+1));
+  [rows.slice(0,half),rows.slice(half)].forEach((part,ci)=>{const x0=M+ci*(tw+gap);let yy=y;const xs=[x0];cols.forEach(w=>xs.push(xs[xs.length-1]+w*tw));
+    g.fillStyle='#f3f3f3';g.fillRect(x0,yy,tw,rh);['#','Due Date','Payment','Amount'].forEach((h,j)=>c(h,xs[j],xs[j+1],yy+rh*.66,18,true,INK));yy+=rh;
+    part.forEach(r=>{if(r[4]){g.fillStyle=r[4]==='dp'?PALE:GREEN;g.fillRect(x0,yy,tw,rh)}
+      for(let j=0;j<4;j++)c(r[j],xs[j],xs[j+1],yy+rh*.66,18,j===3||!!r[4],j===3?NAVY:INK);
+      g.fillStyle=LINE;g.fillRect(x0,yy+rh-1,tw,1);yy+=rh});
+    g.strokeStyle=LINE;g.lineWidth=1;g.strokeRect(x0,y,tw,(part.length+1)*rh)});
+  const ty=y+(half+1)*rh+44;g.fillStyle=NAVY;g.fillRect(M,ty-30,cw,3);g.font=F(24,true);g.textAlign='left';g.fillText('Total',M,ty);g.textAlign='right';g.fillText(fmt(q.price)+' EGP',W-M,ty);
+  return cv.toDataURL('image/png');
+}
+let dl=null;
+const b=$('pdf');b.hidden=false;
+b.addEventListener('click',async()=>{
+  const reset=()=>setTimeout(()=>b.textContent='Download / share PDF',2000);
+  if(!dl&&window.jspdf){
+    const name=`Payment Quote ${Q.p.id} ${Q.f.name} ${fd(Q.t)}.pdf`.replace(/[^\w .-]/g,'');
+    const blob=buildPdf();
+    try{const file=new File([blob],name,{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}
+    catch(e){if(e&&e.name==='AbortError')return}
+    try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent='Saved to Downloads';reset();return}catch(e){}
+  }
+  if(dl&&window.jspdf){
+    const name=`Payment Quote ${Q.p.id} ${Q.f.name} ${fd(Q.t)}.pdf`.replace(/[^\w .-]/g,'');
+    try{await dl.save({filename:name,data:buildPdf()});b.textContent='Saved';setTimeout(()=>b.textContent='Download / share PDF',2000);return}
+    catch(e){if(e&&e.code==='declined'){b.textContent='Cancelled';setTimeout(()=>b.textContent='Download / share PDF',2000);return}}
+  }
+  $('a4img').src=drawA4();$('a4').hidden=false;
+});
+$('a4x').addEventListener('click',()=>$('a4').hidden=true);
+$('wa').addEventListener('click',async e=>{
+  if(!window.claude&&navigator.share){e.preventDefault();
+    try{await navigator.share({text:decodeURIComponent($('wa').href.split('text=')[1]||'')})}catch(err){if(!err||err.name!=='AbortError')location.href=$('wa').href}}
+});
+const ua=navigator.userAgent||'';
+if(!window.claude&&/(FBAN|FBAV|Instagram|WhatsApp|Line\/)/i.test(ua)||(!window.claude&&/iPhone|iPad/.test(ua)&&!/Safari/.test(ua))){
+  const w=document.createElement('div');w.className='warn';
+  w.textContent='To save the PDF or send it on WhatsApp, open this page in Safari or Chrome (tap ⋯ or the share icon → Open in browser).';
+  document.querySelector('.wrap').prepend(w);
+}
+(async()=>{try{dl=window.claude?await claude.use('downloads'):null}catch(e){dl=null}})();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
