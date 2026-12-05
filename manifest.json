@@ -1,10 +1,10 @@
 {
- "name": "Payment Plan Quote",
- "short_name": "Quote",
+ "name": "Cred Payment Plan",
+ "short_name": "Cred Plan",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#f4f6f9",
- "theme_color": "#1f3a5f",
+ "background_color": "#f5f5f8",
+ "theme_color": "#231f4c",
  "icons": [
   {
    "src": "icon-192.png",
